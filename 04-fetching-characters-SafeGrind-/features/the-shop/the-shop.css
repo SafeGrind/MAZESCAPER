@@ -1,0 +1,116 @@
+body {
+  font-family: Arial, sans-serif;
+  background-image: url(./assets/the-shop.png);
+  background-size: contain;
+  background-repeat: repeat-y;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.product-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 100vh;
+  width: 100%;
+  gap: 40px;
+  border-bottom: 2px solid gold;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.product-info {
+  flex: 1;
+  padding: 0 20px;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+.product-info h2 {
+  font-size: 18px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  color: darkgoldenrod;
+  margin-bottom: 10px;
+}
+.product-info p {
+  font-size: 14px;
+  color: gold;
+  line-height: 1.6;
+  max-width: 400px;
+}
+
+.product-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+.product-details {
+  flex: 1;
+  text-align: left;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+.product-details h2 {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: gold;
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  font-size: 24px;
+  color: gold;
+}
+
+.count {
+  color: #ccc;
+  font-size: 13px;
+  margin-left: 8px;
+}
+
+.purchase-btn {
+  background-color: black;
+  color: white;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 12px;
+}
+.purchase-btn:hover {
+  background-color: darkgoldenrod;
+}
+img {
+  opacity: 0;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 10px;
+  transition: opacity 1s ease-in-out;
+}
+.loaded {
+  opacity: 1;
+}
+.notification {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.8);
+  color: gold;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease-in-out;
+  z-index: 9999;
+}
+.notification.show {
+  opacity: 1;
+}

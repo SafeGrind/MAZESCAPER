@@ -5,13 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="main-menu.css" />
     <link rel="stylesheet" href="../../styles/selection-btn.css" />
+    <script type="module" defer src="main-menu.js"></script>
     <title>Castle Crashers Map</title>
   </head>
   <body>
-    <script type="module" defer src="../../javascripts/selection-btn.js"></script>
+    <script
+      type="module"
+      defer
+      src="../../javascripts/selection-btn.js"
+    ></script>
     <!-- From Uiverse.io by akshat-patel28 -->
     <div class="button-container">
-      <button id="selection-btn"class="button">
+      <button id="selection-btn" class="button">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="1em"
@@ -29,23 +34,8 @@
       </button>
     </div>
     <!-- Doors as buttons linking to other pages -->
-    <button
-      class="door"
-      id="left-door"
-      data-text="Absolute Monopoly"
-      onclick="location.href='../absolute-monopoly/absolute-monopoly.html'"
-    ></button>
-    <button
-      class="door"
-      id="middle-door"
-      data-text="Cookie Clicker"
-      onclick="location.href='../cookie-clicker/cookie-clicker.html'"
-    ></button>
-    <button
-      class="door"
-      id="right-door"
-      data-text="The Shop"
-      onclick="location.href='../the-shop/the-shop.html'"
-    ></button>
+    <button class="door" id="left-door" data-text="Cookie Clicker"></button>
+    <button class="door" id="middle-door" data-text="MAZESCAPER"></button>
+    <button class="door" id="right-door" data-text="The Shop"></button>
   </body>
 </html>

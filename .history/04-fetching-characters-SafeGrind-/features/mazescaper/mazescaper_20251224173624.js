@@ -1,0 +1,50 @@
+async function loadMaze() {
+  const response = await fetch(
+    "https://api.apiverve.com/v1/maze?width=15&height=15&difficulty=medium",
+    {
+      headers: { Authorization: "Bearer 95c0ba2c-58b3-48c8-9b2e-bdb8d2577ef9" }, // used an api with a key as i could not find any other api that would work for this project
+    }
+  );
+
+  const mazeData = await response.json();
+  const rawGrid = mazeData.data.grid;
+
+  const grid = rawGrid.map((row) =>
+    row.map((cell) => (cell === 0 ? " " : "X"))
+  );
+  const start = mazeData.data.start;
+  const end = mazeData.data.end;
+  grid[start.y][start.x] = "P";
+  grid[end.y][end.x] = "E";
+
+  window.mazeGrid = grid;
+  window.playerPosition = { x: start.x, y: start.y };
+
+  renderMaze();
+}
+function renderMaze() {
+  const mazeElement = document.querySelector(".maze");
+  mazeElement.innerHTML = "";
+
+  grid.forEach((row) => {
+    row.forEach((cell) => {
+      const cellDiv = document.createElement("div");
+      if (cell === "X") cellDiv.style.background = "black";
+      if (cell === "P") cellDiv.style.background = "green";
+      if (cell === "E") cellDiv.style.background = "red";
+      mazeElement.appendChild(cellDiv);
+    });
+  });
+  console.log("Rows:", rawGrid.length);
+  console.log("Columns in first row:", rawGrid[0].length);
+}
+function movePlayer(newX, newY, key = null) {
+  const grid = window.mazeGrid;
+  if (grid[newY][newX] === "X") return;
+
+  const oldPos = window.playerPosition;
+  grid[oldPos.y][oldPos.x] = " ";
+  grid[newY][newX] = "P";
+  window.playerPosition = { x: newX, y: newY };
+}
+loadMaze();

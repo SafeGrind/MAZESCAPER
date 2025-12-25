@@ -1,0 +1,129 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  width: 100vw;
+  background: radial-gradient(circle at top, #222, #000);
+  font-family: Arial, sans-serif;
+  color: #ffd700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.game-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 300%;
+  color: #ffee88;
+}
+
+.title {
+  font-size: 200%;
+  letter-spacing: 3px;
+  color: #ffcc66;
+  text-shadow: 0 0 10px #ffcc66;
+}
+
+/* Maze area */
+.maze-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.maze {
+  font-family: monospace;
+  white-space: pre;
+  width: 60%;
+  max-width: 600px;
+  height: 70%;
+  max-height: 600px;
+  background: #3b3b1a;
+  color: #fff;
+  text-align: left;
+  padding: 20px;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+
+  display: block;
+  overflow: auto;
+}
+
+/* Controls (bottom left) */
+.controls {
+  position: absolute;
+  left: 8%;
+  bottom: 50%;
+  display: grid;
+  grid-template-columns: 100% 100% 100%;
+  grid-template-rows: 100% 100% 100%;
+  gap: 8px;
+}
+
+.controls button {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: none;
+  background: #ffd700;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+  font-size: xx-large;
+}
+
+.controls .empty {
+  background: transparent;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* Info panel (top right) */
+.info {
+  position: absolute;
+  right: 2%;
+  top: 30%;
+  background: #222;
+  padding: 10px 15px;
+  border-radius: 10px;
+  color: #ffee88;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+  font-size: 200%;
+}
+
+/* Message bubble (bottom right) */
+.message {
+  position: absolute;
+  right: 40px;
+  bottom: 20px;
+  background: #ffd700;
+  color: #000;
+  padding: 15px;
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 12px;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+}
